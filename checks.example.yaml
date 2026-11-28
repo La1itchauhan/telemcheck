@@ -1,0 +1,12 @@
+version: 1
+channels:
+  CADC0872:
+    min_points: 3
+    yellow_low: -4.463889e-05
+    yellow_high: 4.434046e-05
+    red_low: -5.459418e-05
+    red_high: 5.498958e-05
+    roc_max: 1.015338e-05
+    flat_min_points: 5
+    gap_factor: 1.4
+    spike_z: 4.485174

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+*.csv
+out/
+checks.yaml
+metrics.json
+.venv/
+venv/
