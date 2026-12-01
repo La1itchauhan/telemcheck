@@ -1,0 +1,92 @@
+channels:
+  CADC0872:
+    flat_min_points: 5
+    gap_factor: 1.4
+    min_points: 3
+    red_high: 5.498958e-05
+    red_low: -5.459418e-05
+    roc_max: 1.0153384420000046e-05
+    spike_z: 4.485173524214932
+    yellow_high: 4.4340458000000005e-05
+    yellow_low: -4.46388885e-05
+  CADC0873:
+    flat_min_points: 24
+    gap_factor: 1.4
+    min_points: 3
+    red_high: 5.3492045e-05
+    red_low: -5.5457345e-05
+    roc_max: 1.0432402300000065e-05
+    spike_z: 2.8014845389097367
+    yellow_high: 4.3842767e-05
+    yellow_low: -4.4384658500000005e-05
+  CADC0874:
+    flat_min_points: 5
+    gap_factor: 1.2
+    min_points: 3
+    red_high: 5.332555e-05
+    red_low: -5.317755e-05
+    roc_max: 9.486590500000009e-06
+    spike_z: 3.436707780743684
+    yellow_high: 4.45520015e-05
+    yellow_low: -4.3336343e-05
+  CADC0884:
+    flat_min_points: 69
+    gap_factor: 3.0
+    min_points: 3
+    red_high: 1.64934
+    red_low: -0.07854
+    roc_max: 0.030719440199999986
+    spike_z: 29.87789975532868
+    yellow_high: 1.24303
+    yellow_low: 0.0
+  CADC0886:
+    flat_min_points: 15
+    gap_factor: 1.0
+    min_points: 3
+    red_high: 0.7572074999999999
+    red_low: -0.0360575
+    roc_max: 0.0278633288
+    spike_z: 59.88310073959731
+    yellow_high: 0.718268695
+    yellow_low: 0.0
+  CADC0888:
+    flat_min_points: 41
+    gap_factor: 3.0
+    min_points: 3
+    red_high: 1.3288485
+    red_low: -0.0632785
+    roc_max: 0.03528700770000004
+    spike_z: 268.67608476253474
+    yellow_high: 1.15604
+    yellow_low: 0.0
+  CADC0890:
+    flat_min_points: 8
+    gap_factor: 1.0
+    min_points: 3
+    red_high: 1.2223365000000002
+    red_low: -0.05820650000000001
+    roc_max: 0.039093347199999996
+    spike_z: 9.943910109858434
+    yellow_high: 1.1557204
+    yellow_low: 0.0
+  CADC0892:
+    flat_min_points: 222
+    gap_factor: 1.2
+    min_points: 3
+    red_high: 1.64934
+    red_low: -0.07854
+    roc_max: 0.1479771500000002
+    spike_z: 186.1928964735207
+    yellow_high: 1.16553
+    yellow_low: 0.0
+  CADC0894:
+    flat_min_points: 390
+    gap_factor: 1.381200000000001
+    min_points: 3
+    red_high: 1.4702730000000002
+    red_low: -0.070013
+    roc_max: 0.06588709460000002
+    spike_z: 353.4999310396226
+    yellow_high: 0.983161
+    yellow_low: 0.0
+version: 1
