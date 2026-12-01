@@ -40,6 +40,8 @@ def load_config(config_path: str | Path) -> Tuple[Dict[str, Any], str]:
     path = Path(config_path)
     if not path.exists():
         raise FileNotFoundError(f"Config file not found: {path}")
+    if path.is_dir():
+        raise ValueError(f"Expected a YAML file path, got directory: {path}")
 
     raw_bytes = path.read_bytes()
     sha256_hash = hashlib.sha256(raw_bytes).hexdigest()

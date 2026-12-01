@@ -90,6 +90,8 @@ def load_segments(csv_path: str | Path, split: str = "all") -> List[Segment]:
     path = Path(csv_path)
     if not path.exists():
         raise FileNotFoundError(f"Data file not found: {path}")
+    if path.is_dir():
+        raise ValueError(f"Expected a CSV file path, got directory: {path}")
 
     try:
         df = pd.read_csv(path)
@@ -106,12 +108,13 @@ def load_segments(csv_path: str | Path, split: str = "all") -> List[Segment]:
     has_train = "train" in df.columns
     if has_train:
         is_train_col = _parse_bool_col(df["train"])
-        df["_is_train"] = is_train_col
         if split == "train":
-            df = df[is_train_col]
+            df = df.loc[is_train_col].assign(_is_train=True)
         elif split == "test":
-            df = df[~is_train_col]
-        elif split != "all":
+            df = df.loc[~is_train_col].assign(_is_train=False)
+        elif split == "all":
+            df = df.assign(_is_train=is_train_col)
+        else:
             raise ValueError(
                 f"Invalid split filter: {split}. Must be 'train', 'test', or 'all'."
             )

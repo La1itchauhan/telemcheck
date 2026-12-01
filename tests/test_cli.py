@@ -88,6 +88,34 @@ def test_X05_help_on_each_subcommand() -> None:
         assert main([subcmd, "--help"]) == 0
 
 
+def test_X06_directory_as_data_or_unexpected_error_exits_2(
+    tmp_path: Path, default_config: Dict[str, Any], capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg_path = tmp_path / "checks.yaml"
+    cfg_path.write_text(yaml.safe_dump(default_config), encoding="utf-8")
+
+    # Directory passed as --data must exit 2, never 1
+    code_dir = main(["run", "--data", str(tmp_path), "--config", str(cfg_path), "--out", str(tmp_path / "out")])
+    assert code_dir == 2
+    assert "directory" in capsys.readouterr().err.lower()
+
+    # Any unexpected runtime exception must exit 2 with a message
+    def _boom(*args, **kwargs):
+        raise RuntimeError("simulated unexpected failure")
+
+    monkeypatch.setattr("telemcheck.__main__.load_segments", _boom)
+    csv_path = tmp_path / "clean.csv"
+    _write_csv(csv_path)
+    code_err = main(["run", "--data", str(csv_path), "--config", str(cfg_path), "--out", str(tmp_path / "out")])
+    assert code_err == 2
+    assert "simulated unexpected failure" in capsys.readouterr().err
+
+
+def test_X07_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--version"]) == 0
+    assert "telemcheck 1.0.0" in capsys.readouterr().out
+
+
 # Optional Smoke Tests (S-01, S-02, S-03) - Skip automatically if data/segments.csv is absent
 REAL_DATA_PATH = Path("data/segments.csv")
 

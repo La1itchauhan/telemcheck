@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from typing import List, Optional
 
+from . import __version__
 from .calibrate import calibrate_thresholds, save_calibrated_config
 from .loader import load_segments
 from .metrics import evaluate_results
@@ -17,6 +18,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="telemcheck",
         description="Explainable rule-based satellite telemetry checker.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -91,14 +97,21 @@ def main(argv: Optional[List[str]] = None) -> int:
             out_path = Path(args.out)
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(json.dumps(metrics, indent=2, sort_keys=True), encoding="utf-8")
+            p_lo, p_hi = metrics["precision_ci_95"]
+            r_lo, r_hi = metrics["recall_ci_95"]
             print(
-                f"F1: {metrics['f1']:.4f} | Precision: {metrics['precision']:.4f} | "
-                f"Recall: {metrics['recall']:.4f} | MCC: {metrics['mcc']:.4f}"
+                f"F1: {metrics['f1']:.4f} | "
+                f"Precision: {metrics['precision']:.4f} (95% CI {p_lo:.3f}-{p_hi:.3f}) | "
+                f"Recall: {metrics['recall']:.4f} (95% CI {r_lo:.3f}-{r_hi:.3f}) | "
+                f"MCC: {metrics['mcc']:.4f}"
             )
             return 0
 
-    except (FileNotFoundError, ValueError, KeyError) as exc:
+    except (FileNotFoundError, ValueError, KeyError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:
+        print(f"Unexpected error: {exc}", file=sys.stderr)
         return 2
 
     return 2
